@@ -15,9 +15,12 @@ ul {
     margin-left: 2em;
 }
 
-/* Main color used throughout the website */
+/* Website and navigation menu colors */
 :root {
     --accent-color: #800000;
+    --menu-light: white;
+    --menu-mid: antiquewhite;
+    --menu-dark: black;
 }
 
 /* Set the page width and responsive font size */
@@ -187,5 +190,46 @@ footer {
 
     aside {
         padding-right: 0;
+    }
+}
+
+/* Navigation bar colors and spacing */
+.navbar {
+    background-color: var(--accent-color);
+
+    /* Remove default list formatting */
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Format navigation links */
+    a {
+        display: block;
+        padding: 1em;
+        margin: 0 1px 2px;
+        text-decoration: none;
+        color: var(--menu-light);
+    }
+
+    /* Highlight the current and selected links */
+    a:hover, a:focus, a.current {
+        background-color: var(--menu-mid);
+        color: var(--menu-dark);
+    }
+}
+
+/* Display the menu items horizontally */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+
+    /* Give each menu item equal space */
+    & > li {
+        flex-basis: 20%;
+        flex-grow: 1;
+        min-width: 8em;
+        text-align: center;
     }
 }
