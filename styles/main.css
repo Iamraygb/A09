@@ -233,3 +233,48 @@ footer {
         text-align: center;
     }
 }
+
+/* Position menu items containing dropdowns */
+.menu > li:has(> .submenu) {
+    position: relative;
+
+    /* Space between the text and triangle */
+    small {
+        margin-left: .3em;
+    }
+
+    /* Display dropdown when hovered over or focused */
+    &:hover > .submenu,
+    &:focus-within > .submenu {
+        display: block;
+    }
+}
+
+/* Hide dropdown menus until needed */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+
+    background-color: var(--accent-color);
+    color: var(--menu-light);
+
+    /* Adjust spacing between dropdown links */
+    & > li a {
+        margin: 0 2px 2px;
+    }
+}
+
+/* Remove extra space on the left of the menu */
+.menu > li:first-child a {
+    margin-left: 0;
+}
+
+/* Remove extra space on the right of the menu */
+.menu > li:last-child a {
+    margin-right: 0;
+}
+
